@@ -56,10 +56,10 @@
   <div class="page">
     <header><h1>AI × CAD 繪圖協作情報</h1></header>
     <main>
-      <p class="updated"><time datetime="2026-11-26T07:59:00+08:00">最後更新：2026/11/26 07:59（台北時間）</time></p>
+      <p class="updated"><time datetime="2026-11-27T08:02:00+08:00">最後更新：2026/11/27 08:02（台北時間）</time></p>
       <section class="summary" aria-label="本期摘要">
-        <strong>本期判斷：外部 AI 代理已可修改機械 CAD 參數，交付成果需重算與回讀</strong>
-        Inventor 2027.2 的原廠 MCP 支援參數修改、組立操作、iLogic 和工程圖 PDF 匯出。FreeCAD AI 的社群 alpha 版新增外部代理連線介面與原生文件操作，可用來對照兩套工具交付的模型是否保留參數和特徵。CivilCADBench 的結果顯示工程圖仍需逐項核對圖層與跨頁數值。3D 場景端則可用 Maxon 的獨立背景作業驗證批次成果是否可重開與重跑。
+        <strong>本期判斷：CAD 代理可修改原生模型，驗收要包含變更範圍與復原結果</strong>
+        pyRevit 7.1 讓 Codex、Claude Code 等用戶端操作 Revit 時，可以追查變更並辨識回滾未完成。Inventor 2027.2 和 FreeCAD AI 則提供機械 CAD 的參數與原生特徵操作，適合用同類零件驗證重算與重開結果。CivilCADBench 提供圖層和跨頁驗收方法，Maxon 的背景工作則可用來測試 3D 場景批次處理的可重現性。
         <p class="scope"><strong>監測範圍：</strong>AI 直接控制 CAD／BIM／DCC／3D 軟體、自然語言轉參數與場景、MCP／API／外掛、自動生成或修改 3D 模型、材質、燈光、相機、動畫，以及 CAD、OBJ／FBX／GLB／USD／3MF 等輸出與可追溯驗證。</p>
       </section>
       <div class="legend" aria-label="成熟度圖例">
@@ -107,16 +107,12 @@
           <p><strong>實務含義：</strong>試辦時可交給代理製作同一場景的配色變體，再確認專案可重開、相機與燈光一致，以及貼圖是否能在另一台電腦正確載入。AI 服務另外計費，授權也需獨立訂閱，評估時可把人工覆核和重跑時間計入成本。</p>
           <p><a href="https://www.maxon.net/en/article/maxon-announces-agentic-licenses-for-cinema-4d-and-autograph" target="_blank" rel="noopener noreferrer">來源：Maxon 官方公告</a>、<a href="https://www.maxon.net/en/solutions/agentic" target="_blank" rel="noopener noreferrer">授權規格與支援的 AI 用戶端</a></p>
         </article>
-        <article class="ready">
-          <h3>5. V-Ray 7.50 讓外部 AI agent 檢查並調整 SketchUp／Rhino 場景</h3>
-          <p class="meta"><span class="tag ready-label">可導入</span><span>信心：高</span><span>日期：2026/11/5</span><span>工具：V-Ray 7、SketchUp、Rhino、Claude Desktop／Code</span></p>
-          <p>Chaos 在 V-Ray 7 for SketchUp 7.50.00 加入 AI Assistant 與供外部 agent 使用的 MCP。Claude Desktop／Code 等用戶端可檢查場景與 Asset Editor，調整支援的燈光、材質、相機、渲染與環境設定，也能搜尋並加入 Chaos Cosmos 資產；同一套 V-Ray MCP 亦支援 Rhino。若管理者關閉 generative AI，MCP 也會停用。</p>
-          <div class="media-preview">
-            <a href="https://www.chaos.com/chaos-mcp-servers" target="_blank" rel="noopener noreferrer"><img src="https://static.chaos.com/images/assets/000/025/416/articles_2_columns/archviz-collection-v-ray-og-1200x630.png?1781319424" alt="Chaos V-Ray 建築視覺化場景與 AI MCP 工作流官方預覽" loading="lazy"></a>
-            <div><strong>V-Ray MCP 官方能力</strong><p>查看 SketchUp／Rhino 的場景檢查、材質、燈光、相機、渲染與 Cosmos 資產操作範圍。</p><a href="https://www.chaos.com/chaos-mcp-servers" target="_blank" rel="noopener noreferrer">↗ 開啟 Chaos MCP 官方頁</a></div>
-          </div>
-          <p><strong>實務含義：</strong>建築與產品視覺化團隊可把自然語言變更直接作用在既有 V-Ray 場景，而非只生成參考圖。導入前要按宿主軟體與版本確認支援矩陣，並用固定場景測試材質、曝光、色彩管理、資產授權與渲染結果是否可重現；外部 agent 可改寫場景，仍應保留副本與差異覆核。</p>
-          <p><a href="https://documentation.chaos.com/space/VSKETCHUP/1440907794/7.50.00" target="_blank" rel="noopener noreferrer">來源：Chaos V-Ray for SketchUp 7.50.00 發布說明</a>、<a href="https://www.chaos.com/chaos-mcp-servers" target="_blank" rel="noopener noreferrer">Chaos MCP Servers 官方頁</a></p>
+        <article class="pilot">
+          <h3>5. pyRevit 7.1 強化 AI 修改 BIM 模型的核准與復原</h3>
+          <p class="meta"><span class="tag pilot-label">可試驗</span><span>信心：高</span><span>日期：2026/11/15（UTC）</span><span>工具：Revit 2023–2027、pyRevit 7.1、Codex、Claude Code、MCP</span></p>
+          <p>pyRevit 的社群代理執行環境可透過 MCP 查詢與修改已開啟的 Revit 模型，並將變更留待使用者在 Revit 裡確認。7.1 加入更明確的逾時與執行結果、在目標文件與作用中文件不同時拒絕執行，並核對回滾結果。更新也改善視圖擷取、按圖紙編號查找與明細表匯出。</p>
+          <p><strong>實務含義：</strong>可先在非共用的 RVT 副本測試元件參數、視圖和明細表，對照變更摘要與重開後的模型。若執行紀錄顯示回滾未完成，應在重試前查驗模型狀態。發行說明列出 Revit 2023–2027 的測試範圍，實務上仍需用團隊的版本與外掛組合驗證。</p>
+          <p><a href="https://github.com/pyrevitlabs/pyRevit/releases/tag/v7.1.0.26319%2B1907" target="_blank" rel="noopener noreferrer">來源：pyRevit 7.1 原始發行紀錄</a>、<a href="https://docs.pyrevitlabs.io/agent-runtime/" target="_blank" rel="noopener noreferrer">代理執行環境文件</a></p>
         </article>
         <article class="pilot">
           <h3>6. FreeCAD AI 0.35 alpha 加入外部 MCP 代理連線介面</h3>
@@ -151,11 +147,11 @@
       <div class="actions">
         <section class="action-box">
           <h2>優先驗證方向</h2>
-          <ol><li><strong>Inventor 參數回讀：</strong>在零件與組立副本修改尺寸，重算後比對原生檔、模型狀態及工程圖 PDF。</li><li><strong>FreeCAD 特徵驗收：</strong>從空白文件建模，重開 FCStd 後檢查草圖約束、特徵樹與修改尺寸後的重算結果。</li><li><strong>工程圖重建：</strong>比對黑白圖與原始 CAD 檔的圖層、尺寸及跨頁共用數值。</li></ol>
+          <ol><li><strong>Revit 復原驗證：</strong>在副本分別核准與捨棄同一項元件參數修改，核對模型內容與執行紀錄。</li><li><strong>Inventor 與 FreeCAD 重算：</strong>更改測試零件尺寸，重開原生檔後核對特徵、約束及相依文件。</li><li><strong>工程圖重建：</strong>比對黑白圖與原始 CAD 檔的圖層、尺寸及跨頁共用數值。</li></ol>
         </section>
         <section class="action-box">
           <h2>建議評估問題</h2>
-          <ol><li>修改尺寸之後，零件、組立和工程圖上的相依項目是否一起更新？</li><li>如何驗證代理建立的特徵歷程可重開、可編輯，並在重算失敗時復原？</li><li>外部用戶端可以讀取哪些模型資料，哪些修改和腳本需要人工批准？</li></ol>
+          <ol><li>代理如何確認修改的是指定模型，使用者能否在核准前看到變更元件？</li><li>若執行逾時或回滾未完成，如何找出仍留在模型中的修改並避免重複寫入？</li><li>從原生模型匯出工程圖或明細表後，哪些尺寸、圖層與數量需要獨立回讀？</li></ol>
         </section>
       </div>
     </main>
