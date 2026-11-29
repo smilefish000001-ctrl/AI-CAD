@@ -56,10 +56,10 @@
   <div class="page">
     <header><h1>AI × CAD 繪圖協作情報</h1></header>
     <main>
-      <p class="updated"><time datetime="2026-11-27T08:02:00+08:00">最後更新：2026/11/27 08:02（台北時間）</time></p>
+      <p class="updated"><time datetime="2026-11-30T07:51:00+08:00">最後更新：2026/11/30 07:51（台北時間）</time></p>
       <section class="summary" aria-label="本期摘要">
-        <strong>本期判斷：CAD 代理可修改原生模型，驗收要包含變更範圍與復原結果</strong>
-        pyRevit 7.1 讓 Codex、Claude Code 等用戶端操作 Revit 時，可以追查變更並辨識回滾未完成。Inventor 2027.2 和 FreeCAD AI 則提供機械 CAD 的參數與原生特徵操作，適合用同類零件驗證重算與重開結果。CivilCADBench 提供圖層和跨頁驗收方法，Maxon 的背景工作則可用來測試 3D 場景批次處理的可重現性。
+        <strong>本期判斷：AI 代理開始直接讀取結構分析模型與計算結果</strong>
+        Graitec MCP 可從開啟的結構模型取得材料、數量與有限元素分析結果，也能執行版本支援的元素建立操作。可先用原生報表核對代理產出的數量表，再用副本測試寫入。pyRevit 7.1 的復原驗證與 Inventor、FreeCAD 的原生檔回讀，則有助於確認代理修改後的模型狀態。
         <p class="scope"><strong>監測範圍：</strong>AI 直接控制 CAD／BIM／DCC／3D 軟體、自然語言轉參數與場景、MCP／API／外掛、自動生成或修改 3D 模型、材質、燈光、相機、動畫，以及 CAD、OBJ／FBX／GLB／USD／3MF 等輸出與可追溯驗證。</p>
       </section>
       <div class="legend" aria-label="成熟度圖例">
@@ -68,15 +68,15 @@
       <h2>本期重大情報</h2>
       <div class="stories">
         <article class="ready">
-          <h3>1. Autodesk Flow Studio MCP 把可精修 3D 資產帶進 ChatGPT</h3>
-          <p class="meta"><span class="tag ready-label">可導入</span><span>信心：高</span><span>日期：2026/11/9</span><span>工具：Autodesk Flow Studio、ChatGPT、Fusion、3D Editor</span></p>
-          <p>Autodesk 已在 ChatGPT 上線 Flow Studio MCP。使用者可從文字或參考圖產生最多四個 3D 草稿，查詢生成進度與既有資產，再以 Remesh 指定三角面數、以 Retexture 更換外觀，直接預覽或取得下載連結。資產會保存在 Flow Studio library，可轉入 3D Editor＋Canvas；Pro 用戶亦可用 Export to Fusion 將模型帶入 3D 列印與後續設計流程。</p>
+          <h3>1. Graitec MCP 讓外部 AI 代理讀取結構模型、數量與分析結果</h3>
+          <p class="meta"><span class="tag ready-label">可導入</span><span>信心：高</span><span>日期：2026/11/10（版本公告）</span><span>工具：Advance Design 2027.1、Advance Design Modules、Claude Code／Desktop、Cursor</span></p>
+          <p>Graitec 2027.1 新增本機 MCP，兼容的外部 AI 用戶端可查詢已開啟模型的樓層、斷面、材料、荷重與分析結果，也能執行版本支援的動作，例如建立元素。官方示範從模型讀取鋼構件，再按斷面及材料分組，彙整件數、總長與總重。工具呼叫可在執行前審閱。</p>
           <div class="media-preview">
-            <a href="https://blogs.autodesk.com/media-and-entertainment/2026/11/09/introducing-autodesk-flow-studio-mcp-create-3d-assets-in-chatgpt/" target="_blank" rel="noopener noreferrer"><img src="https://blogs.autodesk.com/media-and-entertainment/wp-content/uploads/sites/162/Image-8-11-1024x576.jpg" alt="Autodesk Flow Studio MCP 在 ChatGPT 中產生並調整 3D 資產的官方示範" loading="lazy"></a>
-            <div><strong>官方 ChatGPT 3D 工作流</strong><p>查看 Text／Image to 3D、Remesh、Retexture、資產預覽與 Fusion 匯出示範。</p><a href="https://blogs.autodesk.com/media-and-entertainment/2026/11/09/introducing-autodesk-flow-studio-mcp-create-3d-assets-in-chatgpt/" target="_blank" rel="noopener noreferrer">↗ 查看 Autodesk 官方示範</a></div>
+            <a href="https://www.youtube.com/watch?v=GS8ATZV97kM" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/GS8ATZV97kM/hqdefault.jpg" alt="Graitec 官方示範縮圖，展示從 Advance Design 結構模型彙整鋼材數量" loading="lazy"></a>
+            <div><strong>從模型整理鋼材數量表</strong><p>依斷面與材料統計件數、總長與總重。</p><a href="https://www.youtube.com/watch?v=GS8ATZV97kM" target="_blank" rel="noopener noreferrer">↗ 觀看示範</a></div>
           </div>
-          <p><strong>實務含義：</strong>這不是只產生一張參考圖，而是能在同一對話中生成、減面、重貼材質、保存並轉往 3D 工具的產品化流程。導入前仍要測試尺寸精度、拓樸、UV／貼圖、下載格式與 Fusion 轉換品質；生成與精修會消耗 Flow Studio credits，且需 Lite、Standard 或 Pro 付費帳號。ChatGPT 經 OAuth 可存取獲授權的 Flow Studio 模型、專案與帳號基本資訊，權限範圍也應納入審查。</p>
-          <p><a href="https://blogs.autodesk.com/media-and-entertainment/2026/11/09/introducing-autodesk-flow-studio-mcp-create-3d-assets-in-chatgpt/" target="_blank" rel="noopener noreferrer">來源：Autodesk Media &amp; Entertainment 官方公告</a>、<a href="https://www.autodesk.com/products/flow-studio/product-details" target="_blank" rel="noopener noreferrer">Flow Studio 官方功能頁</a></p>
+          <p><strong>實務含義：</strong>用有已知答案的模型核對數量表、載重組合與結果單位。若要讓代理建構元素，先在副本比對新增項目，重算後由工程人員覆核模型與分析結果。</p>
+          <p><a href="https://graitec.com/uk/blog/whats-new-in-advance-design-2027-1/" target="_blank" rel="noopener noreferrer">來源：Advance Design 2027.1 版本公告</a>、<a href="https://www.graitec.com/Help/Advance_Design/En/connect-graitec-mcp-advance-design.htm" target="_blank" rel="noopener noreferrer">Graitec MCP 官方指南與案例</a></p>
         </article>
         <article class="ready">
           <h3>2. Inventor 2027.2 讓外部代理改參數、管理組立和匯出工程圖</h3>
@@ -147,11 +147,11 @@
       <div class="actions">
         <section class="action-box">
           <h2>優先驗證方向</h2>
-          <ol><li><strong>Revit 復原驗證：</strong>在副本分別核准與捨棄同一項元件參數修改，核對模型內容與執行紀錄。</li><li><strong>Inventor 與 FreeCAD 重算：</strong>更改測試零件尺寸，重開原生檔後核對特徵、約束及相依文件。</li><li><strong>工程圖重建：</strong>比對黑白圖與原始 CAD 檔的圖層、尺寸及跨頁共用數值。</li></ol>
+          <ol><li><strong>結構數量與結果回讀：</strong>以已知答案的 Advance Design 模型比對斷面、鋼材總量、載重組合與位移單位。</li><li><strong>Revit 復原驗證：</strong>核准與捨棄同一項副本修改，核對重開後的元素與執行紀錄。</li><li><strong>機械 CAD 重算：</strong>修改 Inventor 與 FreeCAD 測試零件的尺寸，重開原生檔並核對特徵、約束與相依文件。</li></ol>
         </section>
         <section class="action-box">
           <h2>建議評估問題</h2>
-          <ol><li>代理如何確認修改的是指定模型，使用者能否在核准前看到變更元件？</li><li>若執行逾時或回滾未完成，如何找出仍留在模型中的修改並避免重複寫入？</li><li>從原生模型匯出工程圖或明細表後，哪些尺寸、圖層與數量需要獨立回讀？</li></ol>
+          <ol><li>代理整理的材料數量表可否追溯到構件、斷面與模型版本？</li><li>報告引用的分析結果是否來自指定荷重組合，單位與符號約定是否一致？</li><li>核准模型變更前能看到哪些差異，失敗後如何確認復原範圍？</li></ol>
         </section>
       </div>
     </main>
