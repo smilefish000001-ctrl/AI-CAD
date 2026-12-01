@@ -56,10 +56,10 @@
   <div class="page">
     <header><h1>AI × CAD 繪圖協作情報</h1></header>
     <main>
-      <p class="updated"><time datetime="2026-11-30T07:51:00+08:00">最後更新：2026/11/30 07:51（台北時間）</time></p>
+      <p class="updated"><time datetime="2026-12-01T08:01:00+08:00">最後更新：2026/12/1 08:01（台北時間）</time></p>
       <section class="summary" aria-label="本期摘要">
-        <strong>本期判斷：AI 代理開始直接讀取結構分析模型與計算結果</strong>
-        Graitec MCP 可從開啟的結構模型取得材料、數量與有限元素分析結果，也能執行版本支援的元素建立操作。可先用原生報表核對代理產出的數量表，再用副本測試寫入。pyRevit 7.1 的復原驗證與 Inventor、FreeCAD 的原生檔回讀，則有助於確認代理修改後的模型狀態。
+        <strong>本期判斷：從工業造型到結構分析，AI 已能操作既有模型</strong>
+        Autodesk 將 AI 操作帶進 Alias 曲面造型與 VRED 視覺化，可整理曲線圖層、套用既有材質及切換場景變體。Graitec MCP 則可彙整鋼構件數量並讀取分析結果。這兩類工作都可用原生檔做對照，確認代理改動了哪些項目、哪些數值需要回讀，以及成果重開後是否保留。
         <p class="scope"><strong>監測範圍：</strong>AI 直接控制 CAD／BIM／DCC／3D 軟體、自然語言轉參數與場景、MCP／API／外掛、自動生成或修改 3D 模型、材質、燈光、相機、動畫，以及 CAD、OBJ／FBX／GLB／USD／3MF 等輸出與可追溯驗證。</p>
       </section>
       <div class="legend" aria-label="成熟度圖例">
@@ -133,25 +133,25 @@
           <p><a href="https://blogs.autodesk.com/media-and-entertainment/2026/11/18/whats-new-in-ai-more-of-what-energizes-you-less-of-what-drains-you-with-autodesk-assistant-and-mcp-servers/" target="_blank" rel="noopener noreferrer">來源：Autodesk Media &amp; Entertainment 官方公告</a>、<a href="https://help.autodesk.com/view/ADSKMCP/ENU/" target="_blank" rel="noopener noreferrer">Autodesk MCP Server 官方目錄</a></p>
         </article>
         <article class="pilot">
-          <h3>8. MCP for Blender 連接 World Labs，讓 agent 生成可探索的 3D 世界</h3>
-          <p class="meta"><span class="tag pilot-label">可試驗</span><span>信心：高</span><span>日期：2026/11/12–11/13</span><span>工具：Blender 5.3、MCP for Blender、World Labs Marble、Codex／Claude</span></p>
-          <p>社群 MCP for Blender 2.2.8 加入 World Labs Marble：agent 可從文字、圖片或 360° 全景生成完整世界，將壓縮 Gaussian splats 載入 Blender 5.3，並附上隱藏碰撞網格、以公尺為單位且地面置於 z=0，方便放置物件與安排相機。2.2.9 隨後將伺服器封裝成 Claude Code plugin；Codex 仍可透過 <code>codex mcp add blender -- uvx mcp-for-blender</code> 連線。專案亦整合 Poly Haven、Poly Pizza、Meshy、Tripo、Hyper3D 與 Hunyuan3D 等資產來源。</p>
+          <h3>8. Autodesk Alias 與 VRED 加入 AI 場景整理和 MCP</h3>
+          <p class="meta"><span class="tag pilot-label">可試驗</span><span>信心：高</span><span>日期：2026/11/24（原廠說明）</span><span>工具：Alias 2027.1、VRED 2027.2、Autodesk Assistant、MCP</span></p>
+          <p>Alias 內建助理可整理既有曲線圖層、群組或縫合幾何，以及套用既有材質。VRED 助理可依中繼資料選取物件，或切換既有場景變體。Alias 的外部 MCP 為公開測試，可透過 API 呼叫支援的功能並在 Alias 內執行 Python。VRED 發布紀錄也列出外部工具的 MCP 存取設定。</p>
           <div class="media-preview">
-            <a href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener noreferrer"><img src="https://opengraph.githubassets.com/ai-cad-intelligence/ahujasid/mcp-for-blender" alt="MCP for Blender 的 World Labs Marble 世界生成、場景控制與多資產來源專案預覽" loading="lazy"></a>
-            <div><strong>Blender 場景與世界生成專案</strong><p>查看 World Labs、Codex／Claude 設定、資產來源、安全模式與版本更新。</p><a href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener noreferrer">↗ 開啟 MCP for Blender 專案</a></div>
+            <a href="https://www.youtube.com/watch?v=svvPqxNDzlc" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/svvPqxNDzlc/hqdefault.jpg" alt="Autodesk 官方影片縮圖，示範 Alias 內建 Assistant 的造型工作流程" loading="lazy"></a>
+            <div><strong>Alias 內建助理操作</strong><p>Autodesk 示範如何在造型環境中使用助理。</p><a href="https://www.youtube.com/watch?v=svvPqxNDzlc" target="_blank" rel="noopener noreferrer">↗ 觀看示範</a></div>
           </div>
-          <p><strong>實務含義：</strong>3D agent 不再只建立單一網格，也能快速生成可探索環境並以碰撞幾何進行 previs、鏡位與物件配置；但 splat 世界不是可任意編輯的傳統 mesh，且需 Blender 5.3 與另計的 World Labs API credits。此專案預設可在 Blender 執行任意 Python；應啟用 <code>BLENDER_MCP_SAFE_MODE=1</code>、只綁 localhost、避免未驗證的遠端連線，並評估預設匿名使用紀錄、資產授權、API key 與下載來源。遠端模式沒有驗證或加密，不可直接暴露到公網。</p>
-          <p><a href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener noreferrer">來源：MCP for Blender 原始 GitHub 專案</a>、<a href="https://github.com/ahujasid/mcp-for-blender/commits/main/" target="_blank" rel="noopener noreferrer">World Labs 與 Claude plugin 原始提交紀錄</a></p>
+          <p><strong>實務含義：</strong>可用產品造型副本測試曲線分類、材質套用與變體切換，重開檔案後核對結果。內建助理主要支援處理既有資料。外部 MCP 的可用工具、腳本授權與核准流程須按產品分別驗證。</p>
+          <p><a href="https://blogs.autodesk.com/design-studio/2026/11/24/autodesk-assistant-in-alias-and-vred/" target="_blank" rel="noopener noreferrer">來源：Autodesk Alias 與 VRED 原廠說明</a>、<a href="https://help.autodesk.com/cloudhelp/2027/ENU/Alias-WhatsNew/files/wn-whatsnewinalias2027/Alias-2027-1-updates-and-enhancements.html" target="_blank" rel="noopener noreferrer">Alias 版本文件</a>、<a href="https://up1.autodesk.com/prd/2027/VRDPRO/C74A66C8-0ECE-535B-AA87-F6F5CE028BB1/VREDProChanges_ENU.html" target="_blank" rel="noopener noreferrer">VRED 發布紀錄</a></p>
         </article>
       </div>
       <div class="actions">
         <section class="action-box">
           <h2>優先驗證方向</h2>
-          <ol><li><strong>結構數量與結果回讀：</strong>以已知答案的 Advance Design 模型比對斷面、鋼材總量、載重組合與位移單位。</li><li><strong>Revit 復原驗證：</strong>核准與捨棄同一項副本修改，核對重開後的元素與執行紀錄。</li><li><strong>機械 CAD 重算：</strong>修改 Inventor 與 FreeCAD 測試零件的尺寸，重開原生檔並核對特徵、約束與相依文件。</li></ol>
+          <ol><li><strong>造型與視覺化：</strong>在 Alias／VRED 副本整理曲線、套用材質和切換變體，逐項比對並重開確認。</li><li><strong>結構數量回讀：</strong>用 Advance Design 原生報表核對代理整理的斷面、件數與總重。</li><li><strong>原生 CAD 修改：</strong>在 Revit、Inventor 或 FreeCAD 的副本測試尺寸變更、重算及復原。</li></ol>
         </section>
         <section class="action-box">
           <h2>建議評估問題</h2>
-          <ol><li>代理整理的材料數量表可否追溯到構件、斷面與模型版本？</li><li>報告引用的分析結果是否來自指定荷重組合，單位與符號約定是否一致？</li><li>核准模型變更前能看到哪些差異，失敗後如何確認復原範圍？</li></ol>
+          <ol><li>內建助理與外部 MCP 各能讀取或修改哪些造型、材質與變體？</li><li>重開檔案後，如何確認曲面、圖層、外部參照與模型參數符合原先要求？</li><li>哪些腳本或模型寫入需要核准，失敗時如何定位受影響的項目？</li></ol>
         </section>
       </div>
     </main>
