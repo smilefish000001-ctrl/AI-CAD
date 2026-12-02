@@ -56,10 +56,10 @@
   <div class="page">
     <header><h1>AI × CAD 繪圖協作情報</h1></header>
     <main>
-      <p class="updated"><time datetime="2026-12-01T08:01:00+08:00">最後更新：2026/12/1 08:01（台北時間）</time></p>
+      <p class="updated"><time datetime="2026-12-03T07:57:00+08:00">最後更新：2026/12/3 07:57（台北時間）</time></p>
       <section class="summary" aria-label="本期摘要">
-        <strong>本期判斷：從工業造型到結構分析，AI 已能操作既有模型</strong>
-        Autodesk 將 AI 操作帶進 Alias 曲面造型與 VRED 視覺化，可整理曲線圖層、套用既有材質及切換場景變體。Graitec MCP 則可彙整鋼構件數量並讀取分析結果。這兩類工作都可用原生檔做對照，確認代理改動了哪些項目、哪些數值需要回讀，以及成果重開後是否保留。
+        <strong>本期判斷：AI 的 CAD 與 3D 交付可從原生檔逐項驗收</strong>
+        PySWBench 將機械零件的需求、尺寸與特徵歷程納入驗收，發現各模型從工程圖建模時，符合需求的程度都低於文字輸入。Tripo Studio MCP 則示範由 Codex 將參考圖拆成多個帶貼圖物件，再透過另一個 MCP 匯入 Blender 排成可編輯場景。測試這兩種工作流時，可分別回讀 CAD 設計尺寸與 Blender 物件、比例、材質。
         <p class="scope"><strong>監測範圍：</strong>AI 直接控制 CAD／BIM／DCC／3D 軟體、自然語言轉參數與場景、MCP／API／外掛、自動生成或修改 3D 模型、材質、燈光、相機、動畫，以及 CAD、OBJ／FBX／GLB／USD／3MF 等輸出與可追溯驗證。</p>
       </section>
       <div class="legend" aria-label="成熟度圖例">
@@ -114,23 +114,23 @@
           <p><strong>實務含義：</strong>可先在非共用的 RVT 副本測試元件參數、視圖和明細表，對照變更摘要與重開後的模型。若執行紀錄顯示回滾未完成，應在重試前查驗模型狀態。發行說明列出 Revit 2023–2027 的測試範圍，實務上仍需用團隊的版本與外掛組合驗證。</p>
           <p><a href="https://github.com/pyrevitlabs/pyRevit/releases/tag/v7.1.0.26319%2B1907" target="_blank" rel="noopener noreferrer">來源：pyRevit 7.1 原始發行紀錄</a>、<a href="https://docs.pyrevitlabs.io/agent-runtime/" target="_blank" rel="noopener noreferrer">代理執行環境文件</a></p>
         </article>
-        <article class="pilot">
-          <h3>6. FreeCAD AI 0.35 alpha 加入外部 MCP 代理連線介面</h3>
-          <p class="meta"><span class="tag pilot-label">可試驗</span><span>信心：高</span><span>日期：2026/11/22（UTC）</span><span>工具：FreeCAD、FreeCAD AI、Claude Code、MCP</span></p>
-          <p>社群工作台新增外部代理的連線介面，並透過 MCP 將建模指引傳給用戶端，包括優先呼叫結構化工具、保留參數化特徵歷程。更新也支援由代理建立或開啟文件。MCP 自動啟動預設關閉，存取權杖可從檔案或系統金鑰庫取得。</p>
-          <p><strong>實務含義：</strong>可從空白 FreeCAD 工作階段建立零件，重開 FCStd 後核對草圖約束、特徵樹與尺寸。這是 alpha 版，維護者在發布紀錄中只確認測過 Claude Code 的連線指令，其他用戶端應分別測試。</p>
-          <p><a href="https://github.com/ghbalf/freecad-ai/releases/tag/v0.35.0-alpha" target="_blank" rel="noopener noreferrer">來源：FreeCAD AI v0.35.0-alpha 發布紀錄</a>、<a href="https://github.com/ghbalf/freecad-ai" target="_blank" rel="noopener noreferrer">原始專案</a></p>
+        <article class="watch">
+          <h3>6. PySWBench 用 SolidWorks 原生模型追查 AI 建模錯誤</h3>
+          <p class="meta"><span class="tag watch-label">觀察</span><span>信心：高</span><span>日期：2026/11/30（預印本）</span><span>工具：SolidWorks、PySW、PySWBench</span></p>
+          <p>研究團隊用 150 個機械零件與 40 項同系列修改任務，評估文字建模、工程圖建模與既有設計修改。評估代理同時檢查建模程式、執行紀錄與原生模型，追查尺寸或輪廓錯誤如何影響後續特徵。七個受測模型從工程圖建模時，符合設計需求的程度均低於從文字建模。</p>
+          <p><strong>實務含義：</strong>驗收可先列出關鍵尺寸、約束與特徵相依性，再對照原生檔。若代理依回饋重作，應重跑整份驗收表，因為修正可能引入其他錯誤。結果來自研究預印本。</p>
+          <p><a href="https://arxiv.org/abs/2611.40526" target="_blank" rel="noopener noreferrer">來源：PySWBench 論文摘要</a>、<a href="https://arxiv.org/html/2611.40526v1" target="_blank" rel="noopener noreferrer">全文與評測流程圖</a></p>
         </article>
         <article class="pilot">
-          <h3>7. Autodesk 3ds Max／Maya Assistant 與 MCP Server 開放 Tech Preview</h3>
-          <p class="meta"><span class="tag pilot-label">可試驗</span><span>信心：高</span><span>日期：2026/11/18</span><span>工具：3ds Max、Maya、Autodesk Assistant、Claude／外部 agent</span></p>
-          <p>Autodesk Assistant 現可在 3ds Max 與 Maya 內分析場景並執行任務，例如場景／幾何清理、材質管理、UV、USD、程序化工作及自訂 UI；內建體驗隨訂閱提供且不需額外設定。兩款產品也新增官方 MCP Desktop Server Tech Preview，允許外部 agent 控制場景、連結外部知識與資產庫。官方案例以 Claude 透過 Maya MCP 跑工具單元測試，將原本超過一小時的流程縮短到約五分鐘。</p>
+          <h3>7. Tripo Studio MCP 讓 Codex 生成素材並組裝 Blender 場景</h3>
+          <p class="meta"><span class="tag pilot-label">可試驗</span><span>信心：高</span><span>日期：2026/12/2（官方公告更新）</span><span>工具：Tripo Studio MCP、Codex、Claude Code、Blender MCP</span></p>
+          <p>Tripo 的遠端 MCP 支援網格生成、貼圖、低面數處理、骨架綁定與匯出。官方案例由 Codex 把參考圖拆成多個獨立物件，經 Tripo 產生帶貼圖的資產，再透過另一個 Blender MCP 匯入並安排場景。Studio 個人帳號可透過 OAuth 授權，作業使用 Studio 點數，團隊帳號尚未開放。</p>
           <div class="media-preview">
-            <a href="https://blogs.autodesk.com/media-and-entertainment/2026/11/18/whats-new-in-ai-more-of-what-energizes-you-less-of-what-drains-you-with-autodesk-assistant-and-mcp-servers/" target="_blank" rel="noopener noreferrer"><img src="https://blogs.autodesk.com/media-and-entertainment/wp-content/uploads/sites/162/2026/11/3dsMax-Assistant-Shirzad-Still-3-1024x576.png" alt="Autodesk Assistant 在 3ds Max 中檢查 3D 場景、幾何與材質的官方示範" loading="lazy"></a>
-            <div><strong>3ds Max／Maya 官方代理控制示範</strong><p>查看場景 pre-flight、UV／材質工作與 Maya MCP 自動單元測試。</p><a href="https://blogs.autodesk.com/media-and-entertainment/2026/11/18/whats-new-in-ai-more-of-what-energizes-you-less-of-what-drains-you-with-autodesk-assistant-and-mcp-servers/" target="_blank" rel="noopener noreferrer">↗ 查看 Autodesk 官方公告</a></div>
+            <a href="https://www.tripo3d.ai/tutorials/codex-tripo-studio-mcp#watch-video" target="_blank" rel="noopener noreferrer"><img src="https://cdn-blog.holymolly.ai/media/production/codex-tripo-studio-mcp-GiRkbYI2qoLDQjxc4mrcNz9Ynee-eca73d7c7e5b.webp" alt="Tripo 官方教學封面，展示 Codex 將參考圖中的物件組裝成 Blender 場景" loading="lazy"></a>
+            <div><strong>從參考圖組裝 Blender 場景</strong><p>查看 Tripo 生成獨立資產，以及 Codex 匯入、擺放與檢查多視角的作業。</p><a href="https://www.tripo3d.ai/tutorials/codex-tripo-studio-mcp" target="_blank" rel="noopener noreferrer">↗ 觀看示範</a></div>
           </div>
-          <p><strong>實務含義：</strong>主流 DCC 已出現原廠維護、可自帶 agent 的控制層，且安全邊界比一般社群外掛明確：可選唯讀或讀寫，腳本執行預設關閉、每次需按 Allow，每個 agent 動作是一個 Undo；內建 Assistant 的 Safe Mode 預設阻擋場景外檔案與系統命令，MCP 另有可輪替或持久 token。兩者仍是 Tech Preview，試辦時應用副本測試 scene check、UV、腳本與資產庫存取，並區分 Assistant 與外部 agent 的資料、費用及責任邊界。</p>
-          <p><a href="https://blogs.autodesk.com/media-and-entertainment/2026/11/18/whats-new-in-ai-more-of-what-energizes-you-less-of-what-drains-you-with-autodesk-assistant-and-mcp-servers/" target="_blank" rel="noopener noreferrer">來源：Autodesk Media &amp; Entertainment 官方公告</a>、<a href="https://help.autodesk.com/view/ADSKMCP/ENU/" target="_blank" rel="noopener noreferrer">Autodesk MCP Server 官方目錄</a></p>
+          <p><strong>實務含義：</strong>先用少量物件確認匯入比例、拓樸與材質，再把素材和場景存入專案。MCP 建立的素材不會顯示在 Studio 網頁資產庫，下載連結也會到期。</p>
+          <p><a href="https://www.tripo3d.ai/blog/tripo-studio-mcp" target="_blank" rel="noopener noreferrer">來源：Tripo 官方公告</a>、<a href="https://www.tripo3d.ai/help/mcp/getting-started-with-tripo-studio-mcp" target="_blank" rel="noopener noreferrer">服務限制與帳號權限</a></p>
         </article>
         <article class="pilot">
           <h3>8. Autodesk Alias 與 VRED 加入 AI 場景整理和 MCP</h3>
@@ -147,11 +147,11 @@
       <div class="actions">
         <section class="action-box">
           <h2>優先驗證方向</h2>
-          <ol><li><strong>造型與視覺化：</strong>在 Alias／VRED 副本整理曲線、套用材質和切換變體，逐項比對並重開確認。</li><li><strong>結構數量回讀：</strong>用 Advance Design 原生報表核對代理整理的斷面、件數與總重。</li><li><strong>原生 CAD 修改：</strong>在 Revit、Inventor 或 FreeCAD 的副本測試尺寸變更、重算及復原。</li></ol>
+          <ol><li><strong>機械零件驗收：</strong>以同一零件的文字需求與工程圖各建模一次，對照尺寸、草圖約束和特徵歷程。</li><li><strong>Blender 場景交付：</strong>從參考圖生成數個獨立物件，匯入後核對比例、網格與貼圖，再重開原生檔。</li><li><strong>結構數量回讀：</strong>用 Advance Design 原生報表核對代理整理的斷面、件數與總重。</li></ol>
         </section>
         <section class="action-box">
           <h2>建議評估問題</h2>
-          <ol><li>內建助理與外部 MCP 各能讀取或修改哪些造型、材質與變體？</li><li>重開檔案後，如何確認曲面、圖層、外部參照與模型參數符合原先要求？</li><li>哪些腳本或模型寫入需要核准，失敗時如何定位受影響的項目？</li></ol>
+          <ol><li>評估器能否從原生檔區分尺寸錯誤、約束遺漏與特徵相依性問題？</li><li>代理修正問題後，原來已符合需求的特徵是否仍通過原有驗收？</li><li>3D 資產匯入後是否仍能獨立編輯，原始素材、貼圖與生成紀錄存放在哪裡？</li></ol>
         </section>
       </div>
     </main>
