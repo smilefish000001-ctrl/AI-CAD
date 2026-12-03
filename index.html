@@ -56,10 +56,10 @@
   <div class="page">
     <header><h1>AI × CAD 繪圖協作情報</h1></header>
     <main>
-      <p class="updated"><time datetime="2026-12-03T07:57:00+08:00">最後更新：2026/12/3 07:57（台北時間）</time></p>
+      <p class="updated"><time datetime="2026-12-04T07:57:00+08:00">最後更新：2026/12/4 07:57（台北時間）</time></p>
       <section class="summary" aria-label="本期摘要">
-        <strong>本期判斷：AI 的 CAD 與 3D 交付可從原生檔逐項驗收</strong>
-        PySWBench 將機械零件的需求、尺寸與特徵歷程納入驗收，發現各模型從工程圖建模時，符合需求的程度都低於文字輸入。Tripo Studio MCP 則示範由 Codex 將參考圖拆成多個帶貼圖物件，再透過另一個 MCP 匯入 Blender 排成可編輯場景。測試這兩種工作流時，可分別回讀 CAD 設計尺寸與 Blender 物件、比例、材質。
+        <strong>本期判斷：PTC 將 AI 協作擴充到 CAD 屬性、工程圖與裝配</strong>
+        PTC 公布 Onshape Agents 與四類新 MCP，並展示 Creo 2027 的文件參照、草圖約束建議與緊固件定位。這批功能的重點是讓代理在既有 CAD 專案裡處理特徵、資料和交付流程。取得試用資格後，可搭配 PySWBench 的原生檔驗收方法，比對權限、特徵歷程、工程圖與匯出成果。
         <p class="scope"><strong>監測範圍：</strong>AI 直接控制 CAD／BIM／DCC／3D 軟體、自然語言轉參數與場景、MCP／API／外掛、自動生成或修改 3D 模型、材質、燈光、相機、動畫，以及 CAD、OBJ／FBX／GLB／USD／3MF 等輸出與可追溯驗證。</p>
       </section>
       <div class="legend" aria-label="成熟度圖例">
@@ -78,16 +78,12 @@
           <p><strong>實務含義：</strong>用有已知答案的模型核對數量表、載重組合與結果單位。若要讓代理建構元素，先在副本比對新增項目，重算後由工程人員覆核模型與分析結果。</p>
           <p><a href="https://graitec.com/uk/blog/whats-new-in-advance-design-2027-1/" target="_blank" rel="noopener noreferrer">來源：Advance Design 2027.1 版本公告</a>、<a href="https://www.graitec.com/Help/Advance_Design/En/connect-graitec-mcp-advance-design.htm" target="_blank" rel="noopener noreferrer">Graitec MCP 官方指南與案例</a></p>
         </article>
-        <article class="ready">
-          <h3>2. Inventor 2027.2 讓外部代理改參數、管理組立和匯出工程圖</h3>
-          <p class="meta"><span class="tag ready-label">可導入</span><span>信心：高</span><span>日期：2026/11/3</span><span>工具：Inventor 2027.2、Claude Code／Desktop、Cursor、iLogic</span></p>
-          <p>Autodesk 提供本機 MCP，外部代理可在已開啟的 Inventor 工作階段查詢與修改參數、材質或文件屬性，管理組立元件和模型狀態，執行 iLogic 規則並把工程圖匯出成 PDF。Inventor 和 AI 用戶端須在同一台 Windows 電腦運行，Inventor 須登入 Autodesk 帳號，每個執行個體同時只接受一個外部用戶端。</p>
-          <div class="media-preview">
-            <a href="https://help.autodesk.com/cloudhelp/2027/ENU/Inventor-WhatsNew/files/INV2027-2-AI-ENHANCEMENTS.htm" target="_blank" rel="noopener noreferrer"><img src="https://help.autodesk.com/cloudhelp/2027/ENU/Inventor-WhatsNew/images/wn2027-2-new_AA.gif" alt="Inventor 2027.2 內建 Autodesk Assistant 的官方操作畫面" loading="lazy"></a>
-            <div><strong>Inventor 2027.2 的 AI 操作介面</strong><p>官方版本說明同時列出內建助理與外部 MCP 的功能。</p><a href="https://help.autodesk.com/cloudhelp/2027/ENU/Inventor-WhatsNew/files/INV2027-2-AI-ENHANCEMENTS.htm" target="_blank" rel="noopener noreferrer">↗ 查看 Autodesk 版本說明</a></div>
-          </div>
-          <p><strong>實務含義：</strong>可先用零件副本調整帶單位的尺寸，重算後檢查特徵、相依組立和 PDF 尺寸是否同步更新。外部 AI 服務所收到的模型內容，依所選用戶端和服務設定而異。</p>
-          <p><a href="https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-InventorMcp/files/ADSKMCP_InventorMcp_autodesk_inventor_mcp_html.html" target="_blank" rel="noopener noreferrer">來源：Autodesk Inventor MCP 官方文件</a>、<a href="https://forums.autodesk.com/t5/inventor-forum/autodesk-inventor-professional-2027-2-brings-new-autodesk/m-p/14340474/highlight/true" target="_blank" rel="noopener noreferrer">Autodesk 2027.2 發布公告</a></p>
+        <article class="watch">
+          <h3>2. PTC 發表 Onshape Agents 與 Creo 2027 設計輔助</h3>
+          <p class="meta"><span class="tag watch-label">觀察</span><span>信心：高</span><span>日期：2026/12/1（PTC NEXT 發表）</span><span>工具：Onshape、FeatureScript、Creo 2027、MCP</span></p>
+          <p>PTC 發表 Onshape Agents，可依權限與稽核紀錄執行自訂特徵建置與測試、編輯屬性，以及協助處理匯入和匯出。新增的 MCP 類別涵蓋中繼資料、匯入／匯出、工程圖與渲染，延伸既有的 FeatureScript MCP。Creo 2027 的助理可把規格文件與模型資訊一起納入工作流程，另有草圖約束建議及緊固件定位與約束功能。</p>
+          <p><strong>實務含義：</strong>Onshape 可優先驗證誰能修改零件屬性、誰能匯出資料，以及稽核紀錄是否能對應到文件版本。在 Creo 可用既有組立檢查建議的約束與方向。PTC 發表說明列出功能範圍，個別新 MCP 的上線時程與帳號資格仍待確認。</p>
+          <p><a href="https://www.ptc.com/en/news/2026/ptc-advances-the-future-of-ai-driven-product-design-at-ptc-next" target="_blank" rel="noopener noreferrer">來源：PTC NEXT 官方公告</a>、<a href="https://www.onshape.com/en/features/onshape-labs" target="_blank" rel="noopener noreferrer">Onshape Labs 功能與試用資訊</a></p>
         </article>
         <article class="watch">
           <h3>3. CivilCADBench 量出 AI 重建工程圖的圖層與跨頁落差</h3>
@@ -147,11 +143,11 @@
       <div class="actions">
         <section class="action-box">
           <h2>優先驗證方向</h2>
-          <ol><li><strong>機械零件驗收：</strong>以同一零件的文字需求與工程圖各建模一次，對照尺寸、草圖約束和特徵歷程。</li><li><strong>Blender 場景交付：</strong>從參考圖生成數個獨立物件，匯入後核對比例、網格與貼圖，再重開原生檔。</li><li><strong>結構數量回讀：</strong>用 Advance Design 原生報表核對代理整理的斷面、件數與總重。</li></ol>
+          <ol><li><strong>Onshape 權限與紀錄：</strong>取得試用後，以測試文件比較讀取、屬性修改與匯出的權限及稽核紀錄。</li><li><strong>Creo 裝配核對：</strong>選一組已知定位的緊固件，核對建議方向、約束與模型重算結果。</li><li><strong>原生 CAD 驗收：</strong>以同一零件分別測試文字及工程圖輸入，逐一回讀尺寸、約束與特徵歷程。</li></ol>
         </section>
         <section class="action-box">
           <h2>建議評估問題</h2>
-          <ol><li>評估器能否從原生檔區分尺寸錯誤、約束遺漏與特徵相依性問題？</li><li>代理修正問題後，原來已符合需求的特徵是否仍通過原有驗收？</li><li>3D 資產匯入後是否仍能獨立編輯，原始素材、貼圖與生成紀錄存放在哪裡？</li></ol>
+          <ol><li>哪些新 MCP 已開放，使用者能否分別授予讀取、寫入與匯出權限？</li><li>屬性、工程圖或模型變動後，稽核紀錄能否對應到操作者、文件版本與異動前後的值？</li><li>草圖或裝配約束經 AI 處理後，模型能否重算並保留工程師預期的自由度？</li></ol>
         </section>
       </div>
     </main>
