@@ -56,10 +56,10 @@
   <div class="page">
     <header><h1>AI × CAD 繪圖協作情報</h1></header>
     <main>
-      <p class="updated"><time datetime="2026-12-04T07:57:00+08:00">最後更新：2026/12/4 07:57（台北時間）</time></p>
+      <p class="updated"><time datetime="2026-12-07T07:55:00+08:00">最後更新：2026/12/7 07:55（台北時間）</time></p>
       <section class="summary" aria-label="本期摘要">
-        <strong>本期判斷：PTC 將 AI 協作擴充到 CAD 屬性、工程圖與裝配</strong>
-        PTC 公布 Onshape Agents 與四類新 MCP，並展示 Creo 2027 的文件參照、草圖約束建議與緊固件定位。這批功能的重點是讓代理在既有 CAD 專案裡處理特徵、資料和交付流程。取得試用資格後，可搭配 PySWBench 的原生檔驗收方法，比對權限、特徵歷程、工程圖與匯出成果。
+        <strong>本期判斷：AI 修改 CAD 時，需核對局部改動是否保留既有約束</strong>
+        COMICA 顯示，在多輪 2D CAD 修改中，先更新幾何結構與約束，再由求解器重算，可降低結構、約束或非預期改動造成的失敗。PySWBench 可補充機械零件的尺寸與特徵驗收，CivilCADBench 則可用來設計圖層及跨頁數值的核對項目。
         <p class="scope"><strong>監測範圍：</strong>AI 直接控制 CAD／BIM／DCC／3D 軟體、自然語言轉參數與場景、MCP／API／外掛、自動生成或修改 3D 模型、材質、燈光、相機、動畫，以及 CAD、OBJ／FBX／GLB／USD／3MF 等輸出與可追溯驗證。</p>
       </section>
       <div class="legend" aria-label="成熟度圖例">
@@ -67,16 +67,16 @@
       </div>
       <h2>本期重大情報</h2>
       <div class="stories">
-        <article class="ready">
-          <h3>1. Graitec MCP 讓外部 AI 代理讀取結構模型、數量與分析結果</h3>
-          <p class="meta"><span class="tag ready-label">可導入</span><span>信心：高</span><span>日期：2026/11/10（版本公告）</span><span>工具：Advance Design 2027.1、Advance Design Modules、Claude Code／Desktop、Cursor</span></p>
-          <p>Graitec 2027.1 新增本機 MCP，兼容的外部 AI 用戶端可查詢已開啟模型的樓層、斷面、材料、荷重與分析結果，也能執行版本支援的動作，例如建立元素。官方示範從模型讀取鋼構件，再按斷面及材料分組，彙整件數、總長與總重。工具呼叫可在執行前審閱。</p>
+        <article class="watch">
+          <h3>1. COMICA 結合手繪與文字修改 2D CAD，重算幾何約束</h3>
+          <p class="meta"><span class="tag watch-label">觀察</span><span>信心：高</span><span>日期：2026/12/3（預印本）</span><span>工具：COMICA、GPT-6 Astra、Claude Opus 5.5、幾何約束求解器</span></p>
+          <p>COMICA 用階層樹表示線、圓弧、重複與鏡射等結構，並記錄對齊、同心等約束。設計者可用手繪標記與文字提出改動，視覺語言模型先更新樹與約束，再由求解器重算圖形。相較直接編輯的基準，離線評估中出現結構、約束或非預期改動問題的輪次，GPT-6 Astra 由 31.7% 降至 19.3%，Claude Opus 5.5 由 23.7% 降至 12.2%。</p>
           <div class="media-preview">
-            <a href="https://www.youtube.com/watch?v=GS8ATZV97kM" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/GS8ATZV97kM/hqdefault.jpg" alt="Graitec 官方示範縮圖，展示從 Advance Design 結構模型彙整鋼材數量" loading="lazy"></a>
-            <div><strong>從模型整理鋼材數量表</strong><p>依斷面與材料統計件數、總長與總重。</p><a href="https://www.youtube.com/watch?v=GS8ATZV97kM" target="_blank" rel="noopener noreferrer">↗ 觀看示範</a></div>
+            <a href="https://arxiv.org/html/2612.05143v1" target="_blank" rel="noopener noreferrer"><img src="https://arxiv.org/html/2612.05143v1/fig_teaser.png" alt="COMICA 論文圖一，示範放大並移動中央圓形時保留外圍小圓等距與連線關係" loading="lazy"></a>
+            <div><strong>局部改圖與約束重算</strong><p>查看手繪指示如何落到多輪幾何修改。</p><a href="https://arxiv.org/html/2612.05143v1" target="_blank" rel="noopener noreferrer">↗ 查看論文圖例</a></div>
           </div>
-          <p><strong>實務含義：</strong>用有已知答案的模型核對數量表、載重組合與結果單位。若要讓代理建構元素，先在副本比對新增項目，重算後由工程人員覆核模型與分析結果。</p>
-          <p><a href="https://graitec.com/uk/blog/whats-new-in-advance-design-2027-1/" target="_blank" rel="noopener noreferrer">來源：Advance Design 2027.1 版本公告</a>、<a href="https://www.graitec.com/Help/Advance_Design/En/connect-graitec-mcp-advance-design.htm" target="_blank" rel="noopener noreferrer">Graitec MCP 官方指南與案例</a></p>
+          <p><strong>實務含義：</strong>驗收多輪改圖時，可先記錄不得變動的對稱、間距與連接關係，再逐輪回讀。研究結果來自原型與指定測試，工程檔格式與既有 CAD 整合仍需另外驗證。</p>
+          <p><a href="https://arxiv.org/abs/2612.05143" target="_blank" rel="noopener noreferrer">來源：COMICA 預印本</a>、<a href="https://arxiv.org/html/2612.05143v1" target="_blank" rel="noopener noreferrer">全文與評估方法</a></p>
         </article>
         <article class="watch">
           <h3>2. PTC 發表 Onshape Agents 與 Creo 2027 設計輔助</h3>
@@ -143,11 +143,11 @@
       <div class="actions">
         <section class="action-box">
           <h2>優先驗證方向</h2>
-          <ol><li><strong>Onshape 權限與紀錄：</strong>取得試用後，以測試文件比較讀取、屬性修改與匯出的權限及稽核紀錄。</li><li><strong>Creo 裝配核對：</strong>選一組已知定位的緊固件，核對建議方向、約束與模型重算結果。</li><li><strong>原生 CAD 驗收：</strong>以同一零件分別測試文字及工程圖輸入，逐一回讀尺寸、約束與特徵歷程。</li></ol>
+          <ol><li><strong>局部改圖：</strong>用手繪與文字移動或放大指定物件，逐輪檢查對稱、等距與連接。</li><li><strong>機械零件驗收：</strong>重開代理產出的原生檔，回讀尺寸、約束及特徵歷程。</li><li><strong>跨頁工程圖：</strong>比對圖層、尺寸及各頁共用的標註數值。</li></ol>
         </section>
         <section class="action-box">
           <h2>建議評估問題</h2>
-          <ol><li>哪些新 MCP 已開放，使用者能否分別授予讀取、寫入與匯出權限？</li><li>屬性、工程圖或模型變動後，稽核紀錄能否對應到操作者、文件版本與異動前後的值？</li><li>草圖或裝配約束經 AI 處理後，模型能否重算並保留工程師預期的自由度？</li></ol>
+          <ol><li>哪些幾何關係必須在修改前鎖定，哪些可交給求解器重算？</li><li>如何區分使用者要求的變更與代理意外改動的圖元或約束？</li><li>經過多輪修改後，原生檔重開或匯出時能保留哪些可編輯結構？</li></ol>
         </section>
       </div>
     </main>
