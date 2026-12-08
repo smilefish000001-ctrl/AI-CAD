@@ -56,10 +56,10 @@
   <div class="page">
     <header><h1>AI × CAD 繪圖協作情報</h1></header>
     <main>
-      <p class="updated"><time datetime="2026-12-07T07:55:00+08:00">最後更新：2026/12/7 07:55（台北時間）</time></p>
+      <p class="updated"><time datetime="2026-12-08T08:00:00+08:00">最後更新：2026/12/8 08:00（台北時間）</time></p>
       <section class="summary" aria-label="本期摘要">
-        <strong>本期判斷：AI 修改 CAD 時，需核對局部改動是否保留既有約束</strong>
-        COMICA 顯示，在多輪 2D CAD 修改中，先更新幾何結構與約束，再由求解器重算，可降低結構、約束或非預期改動造成的失敗。PySWBench 可補充機械零件的尺寸與特徵驗收，CivilCADBench 則可用來設計圖層及跨頁數值的核對項目。
+        <strong>本期判斷：CAD 代理的驗收延伸到零件、組立與工程圖之間的參照</strong>
+        SolidCraft 0.57.0 支援把零件、組立與工程圖拆成相互連結的原生檔，並改善 MCP 唯讀檢查的回應。測試代理改參數時，可同時核對重開後的實體、組立參照與剖面圖。COMICA 與 PySWBench 則提供檢查局部改動、草圖約束及特徵歷程的方法。
         <p class="scope"><strong>監測範圍：</strong>AI 直接控制 CAD／BIM／DCC／3D 軟體、自然語言轉參數與場景、MCP／API／外掛、自動生成或修改 3D 模型、材質、燈光、相機、動畫，以及 CAD、OBJ／FBX／GLB／USD／3MF 等輸出與可追溯驗證。</p>
       </section>
       <div class="legend" aria-label="成熟度圖例">
@@ -104,11 +104,11 @@
           <p><a href="https://www.maxon.net/en/article/maxon-announces-agentic-licenses-for-cinema-4d-and-autograph" target="_blank" rel="noopener noreferrer">來源：Maxon 官方公告</a>、<a href="https://www.maxon.net/en/solutions/agentic" target="_blank" rel="noopener noreferrer">授權規格與支援的 AI 用戶端</a></p>
         </article>
         <article class="pilot">
-          <h3>5. pyRevit 7.1 強化 AI 修改 BIM 模型的核准與復原</h3>
-          <p class="meta"><span class="tag pilot-label">可試驗</span><span>信心：高</span><span>日期：2026/11/15（UTC）</span><span>工具：Revit 2023–2027、pyRevit 7.1、Codex、Claude Code、MCP</span></p>
-          <p>pyRevit 的社群代理執行環境可透過 MCP 查詢與修改已開啟的 Revit 模型，並將變更留待使用者在 Revit 裡確認。7.1 加入更明確的逾時與執行結果、在目標文件與作用中文件不同時拒絕執行，並核對回滾結果。更新也改善視圖擷取、按圖紙編號查找與明細表匯出。</p>
-          <p><strong>實務含義：</strong>可先在非共用的 RVT 副本測試元件參數、視圖和明細表，對照變更摘要與重開後的模型。若執行紀錄顯示回滾未完成，應在重試前查驗模型狀態。發行說明列出 Revit 2023–2027 的測試範圍，實務上仍需用團隊的版本與外掛組合驗證。</p>
-          <p><a href="https://github.com/pyrevitlabs/pyRevit/releases/tag/v7.1.0.26319%2B1907" target="_blank" rel="noopener noreferrer">來源：pyRevit 7.1 原始發行紀錄</a>、<a href="https://docs.pyrevitlabs.io/agent-runtime/" target="_blank" rel="noopener noreferrer">代理執行環境文件</a></p>
+          <h3>5. SolidCraft 0.57.0 支援連結式原生檔，改善 MCP 唯讀檢查</h3>
+          <p class="meta"><span class="tag pilot-label">可試驗</span><span>信心：高</span><span>日期：2026/12/6（UTC，版本發布）</span><span>工具：SolidCraft 0.57.0、SolidCraft CLI、MCP</span></p>
+          <p>SolidCraft 原有的 MCP 可讓代理檢查、量測和編輯參數化設計。0.57.0 新增分開儲存並相互連結的零件、組立與工程圖檔，分別使用 .scprt、.scasm、.scdwg。此版也改善唯讀檢查的回應。若其他版本或作業系統儲存的檔案在重算後產生不同實體，開檔時會保留原已存的實體並指出差異。</p>
+          <p><strong>實務含義：</strong>可從含剖面圖的小型組立試起，讓代理修改零件尺寸，重開後核對組立參照、實體量測及圖面標註。測試時要區分畫面顯示的已存實體與實際重算結果。</p>
+          <p><a href="https://github.com/tangency-labs/solidcraft/releases/tag/v0.57.0" target="_blank" rel="noopener noreferrer">來源：SolidCraft 0.57.0 發布紀錄</a>、<a href="https://github.com/tangency-labs/solidcraft/blob/v0.57.0/docs/mcp.md" target="_blank" rel="noopener noreferrer">對應版本的 MCP 文件</a></p>
         </article>
         <article class="watch">
           <h3>6. PySWBench 用 SolidWorks 原生模型追查 AI 建模錯誤</h3>
@@ -143,11 +143,11 @@
       <div class="actions">
         <section class="action-box">
           <h2>優先驗證方向</h2>
-          <ol><li><strong>局部改圖：</strong>用手繪與文字移動或放大指定物件，逐輪檢查對稱、等距與連接。</li><li><strong>機械零件驗收：</strong>重開代理產出的原生檔，回讀尺寸、約束及特徵歷程。</li><li><strong>跨頁工程圖：</strong>比對圖層、尺寸及各頁共用的標註數值。</li></ol>
+          <ol><li><strong>跨檔參照：</strong>修改測試零件後重開組立和工程圖，核對參照、實體尺寸與剖面標註。</li><li><strong>局部改圖：</strong>逐輪比對 COMICA 類工作流中的對稱、等距與連接約束。</li><li><strong>原生檔驗收：</strong>以同一零件的文字和工程圖輸入比較特徵歷程與關鍵尺寸。</li></ol>
         </section>
         <section class="action-box">
           <h2>建議評估問題</h2>
-          <ol><li>哪些幾何關係必須在修改前鎖定，哪些可交給求解器重算？</li><li>如何區分使用者要求的變更與代理意外改動的圖元或約束？</li><li>經過多輪修改後，原生檔重開或匯出時能保留哪些可編輯結構？</li></ol>
+          <ol><li>儲存、重開與重算所得的幾何是否一致，差異可否定位到單一零件？</li><li>當連結零件的參數變動時，哪些組立參照與工程圖標註會跟著更新？</li><li>哪些尺寸與約束可透過唯讀工具獨立回讀，哪些仍需由工程師在原生檔確認？</li></ol>
         </section>
       </div>
     </main>
